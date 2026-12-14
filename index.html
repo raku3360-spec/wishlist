@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ほしい物</title>
+<meta name="theme-color" content="#fdfcf9">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ほしい物">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="total" role="button" aria-label="合計">
+  <div class="amount"><span class="yen">¥</span><span id="sum">0</span></div>
+  <div class="mode" id="mode"><i>★</i><i>★</i><i>★</i></div>
+</header>
+
+<main id="list"></main>
+
+<button id="fab" class="hand" aria-label="追加">
+  <svg viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15"/></svg>
+</button>
+
+<nav id="tabs">
+  <button data-tab="want" class="on" aria-label="ほしい物">
+    <svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 3 12 3 9a4.5 4.5 0 0 1 9-1.2A4.5 4.5 0 0 1 21 9c0 3-2 6.500-9 11.500z"/></svg>
+  </button>
+  <button data-tab="done" aria-label="購入済み">
+    <svg viewBox="0 0 24 24"><path d="M4 8h16l-1.500 12h-13zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8M9 14l2.200 2.200L15.500 12"/></svg>
+  </button>
+</nav>
+
+<div id="sheetWrap" hidden>
+  <div id="scrim"></div>
+  <form id="sheet" autocomplete="off">
+    <input id="fName" class="hand" type="text" placeholder="なまえ" maxlength="60" enterkeyhint="next">
+    <div class="yenRow hand"><span>¥</span><input id="fPrice" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div id="levels">
+      <button type="button" class="hand" data-lv="1" aria-label="低"><b>★</b></button>
+      <button type="button" class="hand" data-lv="2" aria-label="中"><b>★★</b></button>
+      <button type="button" class="hand" data-lv="3" aria-label="高"><b>★★★</b></button>
+    </div>
+    <div class="actions">
+      <button type="button" id="del" class="hand ghost" aria-label="削除">
+        <svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
+      </button>
+      <button type="submit" id="save" class="hand solid" aria-label="保存">
+        <svg viewBox="0 0 24 24"><path d="M4.500 12.500l5 5 10-11"/></svg>
+      </button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" hidden><span id="toastMsg"></span><button id="undo" aria-label="元に戻す">
+  <svg viewBox="0 0 24 24"><path d="M9 7L4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 10h-2"/></svg></button></div>
+
+<script src="app.js"></script>
+</body>
+</html>

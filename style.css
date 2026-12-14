@@ -1,0 +1,93 @@
+:root{
+  --paper:#fdfcf9; --ink:#2f2f2d; --soft:#9a9a94; --line:#e6e3da;
+  --accent:#7f9c8b; --accent-bg:#e9f0eb;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:'Yomogi','Zen Kurenaido','Hiragino Maru Gothic ProN',sans-serif;
+  overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 手書き風の揺らぐ枠線 */
+.hand{border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+.hand.alt{border-radius:18px 225px 18px 255px/255px 18px 225px 18px}
+
+#total{position:fixed;top:0;left:0;right:0;padding:calc(var(--sat) + 18px) 20px 14px;text-align:center;
+  background:var(--paper);z-index:5;cursor:pointer;border-bottom:2px solid var(--ink);
+  border-radius:0 0 40px 8px/0 0 10px 4px}
+.amount{font-size:46px;line-height:1.1;letter-spacing:.02em}
+.yen{font-size:24px;margin-right:4px;color:var(--soft)}
+.mode{margin-top:4px;font-size:15px;letter-spacing:6px;height:20px}
+.mode i{font-style:normal;color:var(--accent);transition:opacity .2s}
+.mode i.off{opacity:.18}
+
+#list{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(var(--sat) + 128px) 16px calc(var(--sab) + 150px)}
+.empty{text-align:center;color:var(--line);padding-top:60px}
+.empty svg{width:72px;height:72px;stroke-width:1.2}
+
+.row{position:relative;margin-bottom:12px;border-radius:14px}
+.row .bg{position:absolute;inset:0;background:var(--accent-bg);border-radius:inherit;display:flex;align-items:center;padding-left:22px;color:var(--accent);
+  border:2px solid var(--accent);border-radius:18px 225px 18px 255px/255px 18px 225px 18px}
+.row .bg svg{stroke-width:2.6;width:30px;height:30px;transform:scale(.4);opacity:0;transition:transform .15s,opacity .15s}
+.row.ready .bg svg{transform:scale(1);opacity:1}
+.card{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--paper);
+  touch-action:pan-y;transition:opacity .25s;will-change:transform}
+.row:nth-child(even) .card{border-radius:18px 225px 18px 255px/255px 18px 225px 18px}
+.card.snap{transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .25s}
+.row.dim .card{opacity:.28}
+.row.gone{animation:gone .28s ease forwards}
+@keyframes gone{to{height:0;margin:0;opacity:0}}
+.name{flex:1;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{text-align:right}
+.price{font-size:18px}
+.stars{font-size:12px;color:var(--accent);letter-spacing:2px}
+.done-actions{display:flex;gap:2px}
+.done-actions button{padding:6px}
+.done-actions svg{width:22px;height:22px}
+.done .name{text-decoration:line-through;text-decoration-color:var(--soft);color:var(--soft)}
+
+#fab{position:fixed;right:20px;bottom:calc(var(--sab) + 84px);width:60px;height:60px;background:var(--accent);color:var(--paper);
+  z-index:6;display:grid;place-items:center;border-color:var(--ink);transition:transform .12s,opacity .2s}
+#fab svg{width:30px;height:30px;stroke-width:2.6}
+#fab:active{transform:scale(.92) rotate(-6deg)}
+body.tab-done #fab{opacity:0;pointer-events:none}
+
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--paper);
+  padding-bottom:var(--sab);border-top:2px solid var(--ink);border-radius:30px 6px 0 0/8px 3px 0 0}
+#tabs button{flex:1;height:62px;display:grid;place-items:center;color:var(--soft);transition:color .15s}
+#tabs button.on{color:var(--accent)}
+#tabs button.on svg{stroke-width:2.4}
+
+#sheetWrap{position:fixed;inset:0;z-index:10}
+#scrim{position:absolute;inset:0;background:rgba(47,47,45,.28);animation:fade .2s}
+#sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);padding:22px 20px calc(var(--sab) + 20px);
+  border-top:2px solid var(--ink);border-radius:36px 8px 0 0/12px 4px 0 0;display:flex;flex-direction:column;gap:14px;
+  animation:up .25s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}}
+#sheet input{font:inherit;font-size:20px;color:var(--ink);background:transparent;border:0;outline:0;width:100%;user-select:text;-webkit-user-select:text}
+#fName{padding:12px 16px}
+.yenRow{display:flex;align-items:center;padding:12px 16px;gap:8px}
+.yenRow span{color:var(--soft);font-size:20px}
+#fName:focus,.yenRow:focus-within{border-color:var(--accent);background:var(--accent-bg)}
+#levels{display:flex;gap:10px}
+#levels button{flex:1;padding:12px 0;font-size:16px;color:var(--soft);border-color:var(--line);transition:all .15s}
+#levels button:nth-child(2){border-radius:18px 225px 18px 255px/255px 18px 225px 18px}
+#levels button.on{background:var(--accent);color:var(--paper);border-color:var(--ink)}
+.actions{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.actions button{height:54px;display:grid;place-items:center}
+.ghost{width:64px;color:var(--soft);border-color:var(--line)}
+.solid{flex:1;background:var(--ink);color:var(--paper)}
+.solid svg{stroke-width:2.6}
+.actions.new #del{display:none}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 80px);transform:translateX(-50%);z-index:12;background:var(--ink);color:var(--paper);
+  padding:6px 8px 6px 18px;display:flex;align-items:center;gap:6px;white-space:nowrap;
+  border-radius:255px 14px 225px 14px/14px 225px 14px 255px;animation:fade .2s}
+#toast button{color:var(--paper);padding:6px 8px;display:grid;place-items:center}
+#toast svg{width:22px;height:22px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
